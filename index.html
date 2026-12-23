@@ -46,7 +46,7 @@
         color: #222;
       }
 
-      /* ---------------- Time page (secret / Ctrl+Alt+I) ---------------- */
+      /* ---------------- Time page (secret / Ctrl+Alt+K) ---------------- */
       #clockView {
         display: none;
         position: fixed;
@@ -78,32 +78,337 @@
 
       .clock-wrapper {
         position: absolute;
-        top: 21.5vh;
+        top: 20.5vh;
         left: 50%;
         transform: translateX(-50%);
         text-align: center;
         color: #ffffff;
+        text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
         user-select: none;
       }
 
-      .time {
-        font-family: "Segoe UI", sans-serif;
-        font-size: 96px;
+      .unlock-hint {
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto,
+          Helvetica, Arial, sans-serif;
+        font-size: clamp(14px, 1.1vw, 21px);
         font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+        text-align: center;
+        margin-bottom: clamp(14px, 2.6vh, 28px);
+        white-space: nowrap;
+      }
+
+      .time {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        font-size: 5.5rem;
+        font-weight: 600;
         font-style: normal;
-        letter-spacing: 0;
+        letter-spacing: -1px;
         line-height: 1;
         text-align: center;
-        transform: skewX(-4deg);
+        white-space: nowrap;
       }
 
       .date {
-        font-family: "Segoe UI", sans-serif;
-        font-size: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        font-size: 1.5rem;
         font-weight: 600;
         letter-spacing: 0;
-        margin-top: 24px;
+        margin-top: 10px;
+        opacity: 0.9;
         text-align: center;
+      }
+
+      /* ---------------- MSN lock screen widgets ---------------- */
+      .msn-widgets {
+        position: absolute;
+        left: 50%;
+        bottom: 4.4vh;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: stretch;
+        gap: clamp(6px, 0.45vw, 10px);
+        z-index: 5;
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto,
+          Helvetica, Arial, sans-serif;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+
+      .msn-card {
+        position: relative;
+        width: clamp(186px, 12.9vw, 286px);
+        aspect-ratio: 1.8 / 1;
+        container-type: inline-size;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(8px, 0.68vw, 15px) clamp(10px, 0.86vw, 19px)
+          clamp(4px, 0.32vw, 7px);
+        border-radius: clamp(7px, 0.55vw, 12px);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        background-color: rgba(44, 68, 144, 0.38);
+        background-image: linear-gradient(
+          160deg,
+          rgba(96, 124, 204, 0.4),
+          rgba(34, 58, 130, 0.36)
+        );
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        backdrop-filter: blur(22px) saturate(150%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12),
+          0 8px 26px rgba(4, 16, 58, 0.22);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        overflow: hidden;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .msn-card:hover,
+      .msn-card:focus-visible {
+        background-color: rgba(78, 108, 190, 0.4);
+        border-color: rgba(255, 255, 255, 0.25);
+        outline: none;
+      }
+
+      .msn-title {
+        font-size: 5.7cqw;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+
+      .msn-more {
+        display: block;
+        font-size: 4.7cqw;
+        font-weight: 400;
+        line-height: 1.2;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.84);
+        text-decoration: none;
+        letter-spacing: 0.01em;
+      }
+
+      .msn-more:hover {
+        color: #ffffff;
+        text-decoration: underline;
+      }
+
+      /* Weather card */
+      .wx-loc {
+        font-size: 5.7cqw;
+        font-weight: 600;
+        line-height: 1.15;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .wx-main {
+        display: flex;
+        align-items: center;
+        gap: 1.8cqw;
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 0.6cqw 0 1.2cqw;
+      }
+
+      .wx-icon {
+        flex: 0 0 auto;
+        width: 21cqw;
+        height: 21cqw;
+        margin-left: -1.6cqw;
+      }
+
+      .wx-icon svg {
+        display: block;
+      }
+
+      .wx-temp {
+        display: flex;
+        align-items: flex-start;
+        flex: 0 0 auto;
+        font-size: 21.5cqw;
+        font-weight: 600;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+      }
+
+      .wx-unit {
+        font-size: 8.6cqw;
+        font-weight: 600;
+        letter-spacing: 0;
+        margin-left: 0.7cqw;
+        margin-top: 1.4cqw;
+      }
+
+      .wx-meta {
+        margin-left: auto;
+        font-size: 5cqw;
+        font-weight: 600;
+        line-height: 1.42;
+        text-align: left;
+      }
+
+      /* Markets card */
+      .mk-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1.6cqw;
+        flex: 1 1 auto;
+        align-items: flex-start;
+        padding: 2.2cqw 0 1.2cqw;
+      }
+
+      .mk-col {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5cqw;
+        line-height: 1;
+        min-width: 0;
+      }
+
+      .mk-name,
+      .mk-chg,
+      .mk-val {
+        font-size: 5cqw;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .mk-chg.up {
+        color: #7ee2a0;
+      }
+
+      .mk-chg.down {
+        color: #ff9f9f;
+      }
+
+      .mk-chg.flat {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /* Sports card */
+      .sp-games {
+        display: flex;
+        gap: 3.6cqw;
+        flex: 1 1 auto;
+        min-height: 0;
+        align-items: flex-start;
+        padding: 2.2cqw 0 0.8cqw;
+      }
+
+      .sp-game {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1.3cqw;
+      }
+
+      .sp-time {
+        font-size: 4.5cqw;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1.1;
+        margin-bottom: 0.7cqw;
+      }
+
+      .sp-team {
+        display: flex;
+        align-items: center;
+        gap: 1.5cqw;
+        font-size: 5cqw;
+        font-weight: 600;
+        line-height: 1.15;
+        min-width: 0;
+      }
+
+      .sp-team.loser {
+        opacity: 0.82;
+      }
+
+      .sp-logo {
+        flex: 0 0 auto;
+        width: 5.6cqw;
+        height: 5.6cqw;
+        object-fit: contain;
+        display: block;
+      }
+
+      .sp-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .sp-score {
+        flex: 0 0 auto;
+        padding-left: 0.8cqw;
+      }
+
+      .sp-empty {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 1.2cqw;
+        font-size: 5cqw;
+        font-weight: 600;
+        opacity: 0.85;
+      }
+
+      /* ---------------- Lock screen status icons (bottom right) ---------------- */
+      .lock-status {
+        position: absolute;
+        right: clamp(16px, 2vw, 36px);
+        bottom: 3.6vh;
+        display: flex;
+        align-items: center;
+        gap: clamp(4px, 0.45vw, 8px);
+        z-index: 6;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+
+      .lock-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.92;
+        transition: opacity 0.15s ease;
+      }
+
+      .lock-icon:hover {
+        opacity: 1;
+      }
+
+      .lock-icon svg {
+        display: block;
+        width: clamp(18px, 1.35vw, 24px);
+        height: clamp(18px, 1.35vw, 24px);
+      }
+
+      @media (max-width: 700px) {
+        .lock-status {
+          bottom: auto;
+          top: 3vh;
+        }
+        .msn-widgets {
+          width: calc(100vw - 20px);
+          overflow-x: auto;
+          justify-content: flex-start;
+          bottom: 3vh;
+          scrollbar-width: none;
+        }
+        .msn-widgets::-webkit-scrollbar {
+          display: none;
+        }
+        .msn-card {
+          flex: 0 0 auto;
+          width: clamp(186px, 48vw, 240px);
+        }
       }
 
       /* ---------------- Insurrance Manager home page ---------------- */
@@ -590,13 +895,147 @@
 
     <div class="hint">Ctrl+Alt+K</div>
 
-    <!-- Time page (shown via Ctrl+Alt+I) -->
+    <!-- Time page (shown via Ctrl+Alt+K) -->
     <div id="clockView">
       <div class="background-container">
         <div class="clock-wrapper">
-          <div id="clock" class="time">00:00</div>
+          <div class="unlock-hint" id="unlockHint">
+            Press Ctrl+Alt+Del to unlock
+          </div>
+          <div id="clock" class="time">0:00</div>
           <div id="date" class="date">Friday, March 22</div>
         </div>
+      </div>
+
+      <!-- MSN Weather, Money and Sports cards (like the Windows lock screen) -->
+      <div class="msn-widgets" id="msnWidgets">
+        <div
+          class="msn-card wx-card"
+          id="wxCard"
+          role="link"
+          tabindex="0"
+          aria-label="Weather forecast on MSN"
+        >
+          <div class="wx-loc" id="wxLoc">Weather</div>
+          <div class="wx-main">
+            <div class="wx-icon" id="wxIcon"></div>
+            <div class="wx-temp">
+              <span id="wxTemp">--</span><span class="wx-unit" id="wxUnit">°C</span>
+            </div>
+            <div class="wx-meta">
+              <div id="wxCond">Loading…</div>
+              <div id="wxHiLo"></div>
+            </div>
+          </div>
+          <a
+            class="msn-more"
+            href="https://www.msn.com/en-in/weather/"
+            target="_blank"
+            rel="noopener"
+            >See full forecast</a
+          >
+        </div>
+
+        <div
+          class="msn-card mk-card"
+          id="mkCard"
+          role="link"
+          tabindex="0"
+          aria-label="Markets on MSN Money"
+        >
+          <div class="msn-title">Markets</div>
+          <div class="mk-row" id="mkRow">
+            <div class="mk-col">
+              <span class="mk-name">S&amp;P 500</span>
+              <span class="mk-chg flat">–</span>
+              <span class="mk-val">–</span>
+            </div>
+            <div class="mk-col">
+              <span class="mk-name">DOW</span>
+              <span class="mk-chg flat">–</span>
+              <span class="mk-val">–</span>
+            </div>
+            <div class="mk-col">
+              <span class="mk-name">NASDAQ</span>
+              <span class="mk-chg flat">–</span>
+              <span class="mk-val">–</span>
+            </div>
+          </div>
+          <a
+            class="msn-more"
+            href="https://www.msn.com/en-in/money/markets"
+            target="_blank"
+            rel="noopener"
+            >See more in markets</a
+          >
+        </div>
+
+        <div
+          class="msn-card sp-card"
+          id="spCard"
+          role="link"
+          tabindex="0"
+          aria-label="NBA scores on MSN Sports"
+        >
+          <div class="msn-title" id="spTitle">Trending in NBA</div>
+          <div class="sp-games" id="spGames">
+            <div class="sp-empty">Loading…</div>
+          </div>
+          <a
+            class="msn-more"
+            href="https://www.msn.com/en-in/sports/nba"
+            target="_blank"
+            rel="noopener"
+            >See more in NBA</a
+          >
+        </div>
+      </div>
+
+      <!-- Network, accessibility and power icons like the Windows lock screen -->
+      <div class="lock-status" id="lockStatus" aria-hidden="true">
+        <span class="lock-icon" title="Network">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="8.5" />
+            <ellipse cx="12" cy="12" rx="3.8" ry="8.5" />
+            <line x1="3.5" y1="12" x2="20.5" y2="12" />
+          </svg>
+        </span>
+        <span class="lock-icon" title="Ease of Access">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="4.8" r="1.9" fill="currentColor" stroke="none" />
+            <path d="M4.5 8.2h15" />
+            <path d="M12 8.2v5.6" />
+            <path d="M12 13.8 8 20.2" />
+            <path d="M12 13.8l4 6.4" />
+          </svg>
+        </span>
+        <span class="lock-icon" title="Power">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="12" y1="3.2" x2="12" y2="11.8" />
+            <path d="M7.2 6.6a8 8 0 1 0 9.6 0" />
+          </svg>
+        </span>
       </div>
     </div>
 
@@ -612,6 +1051,7 @@
       function showClock() {
         appView.style.display = "none";
         clockView.classList.add("active");
+        refreshWidgets();
       }
 
       document.addEventListener("keydown", function (e) {
@@ -629,9 +1069,9 @@
 
       function updateClock() {
         var now = new Date();
-        var hours = now.getHours();
+        var hours = now.getHours() % 12;
+        if (hours === 0) hours = 12;
         var minutes = now.getMinutes();
-        hours = hours < 10 ? "0" + hours : hours;
         minutes = minutes < 10 ? "0" + minutes : minutes;
         document.getElementById("clock").textContent = hours + ":" + minutes;
 
@@ -642,6 +1082,479 @@
 
       updateClock();
       setInterval(updateClock, 1000);
+
+      /* ---------------- MSN lock screen widgets ---------------- */
+      var WIDGET_LINKS = {
+        weather: "https://www.msn.com/en-in/weather/",
+        markets: "https://www.msn.com/en-in/money/markets",
+        sports: "https://www.msn.com/en-in/sports/nba",
+      };
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value).replace(
+          /[&<>"']/g,
+          function (c) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[c];
+          }
+        );
+      }
+
+      function loadWidgetCache() {
+        try {
+          return (
+            JSON.parse(localStorage.getItem("msnWidgetCache") || "{}") || {}
+          );
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveWidgetCache(key, data) {
+        try {
+          var cache = loadWidgetCache();
+          cache[key] = data;
+          localStorage.setItem("msnWidgetCache", JSON.stringify(cache));
+        } catch (err) {}
+      }
+
+      /* ---------- Weather (MSN Weather via Open-Meteo) ---------- */
+      var WMO_CODES = {
+        0: ["Clear", "clear"],
+        1: ["Mainly clear", "partly"],
+        2: ["Partly cloudy", "partly"],
+        3: ["Overcast", "cloudy"],
+        45: ["Fog", "fog"],
+        48: ["Fog", "fog"],
+        51: ["Light drizzle", "rain"],
+        53: ["Drizzle", "rain"],
+        55: ["Drizzle", "rain"],
+        56: ["Freezing drizzle", "rain"],
+        57: ["Freezing drizzle", "rain"],
+        61: ["Light rain", "rain"],
+        63: ["Rain", "rain"],
+        65: ["Heavy rain", "rain"],
+        66: ["Freezing rain", "rain"],
+        67: ["Freezing rain", "rain"],
+        71: ["Light snow", "snow"],
+        73: ["Snow", "snow"],
+        75: ["Heavy snow", "snow"],
+        77: ["Snow grains", "snow"],
+        80: ["Rain showers", "rain"],
+        81: ["Rain showers", "rain"],
+        82: ["Heavy showers", "rain"],
+        85: ["Snow showers", "snow"],
+        86: ["Snow showers", "snow"],
+        95: ["Thunderstorm", "storm"],
+        96: ["Thunderstorm", "storm"],
+        99: ["Thunderstorm", "storm"],
+      };
+
+      function weatherSvg(kind, isDay) {
+        var cloud = function (x, y, scale, fill, opacity) {
+          return (
+            '<g transform="translate(' +
+            x +
+            " " +
+            y +
+            ") scale(" +
+            scale +
+            ')" fill="' +
+            fill +
+            '"' +
+            (opacity ? ' opacity="' + opacity + '"' : "") +
+            ">" +
+            '<circle cx="23" cy="36" r="9"/>' +
+            '<circle cx="33" cy="29" r="12"/>' +
+            '<circle cx="44" cy="36" r="10"/>' +
+            '<rect x="15" y="34" width="38" height="14" rx="7"/></g>'
+          );
+        };
+        var body = "";
+        if (kind === "clear" && isDay) {
+          body =
+            '<circle cx="32" cy="32" r="11.5" fill="#FFC83D"/>' +
+            '<circle cx="32" cy="32" r="8" fill="#FFD65C"/>' +
+            '<g stroke="#FFC83D" stroke-width="3.4" stroke-linecap="round">' +
+            '<line x1="32" y1="7" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="57"/>' +
+            '<line x1="7" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="57" y2="32"/>' +
+            '<line x1="14.3" y1="14.3" x2="19.2" y2="19.2"/><line x1="44.8" y1="44.8" x2="49.7" y2="49.7"/>' +
+            '<line x1="14.3" y1="49.7" x2="19.2" y2="44.8"/><line x1="44.8" y1="19.2" x2="49.7" y2="14.3"/></g>';
+        } else if (kind === "clear" && !isDay) {
+          body =
+            '<defs><mask id="wxMoonA"><rect width="64" height="64" fill="#fff"/><circle cx="44" cy="23" r="17" fill="#000"/></mask></defs>' +
+            '<circle cx="32" cy="32" r="20" fill="#FFE08A" mask="url(#wxMoonA)"/>' +
+            '<circle cx="50" cy="44" r="2" fill="#FFE08A" opacity=".9"/>' +
+            '<circle cx="54" cy="32" r="1.5" fill="#FFE08A" opacity=".8"/>' +
+            '<circle cx="46" cy="54" r="1.5" fill="#FFE08A" opacity=".8"/>';
+        } else if (kind === "partly") {
+          if (isDay) {
+            body =
+              '<circle cx="23" cy="24" r="10" fill="#FFC83D"/>' +
+              '<g stroke="#FFC83D" stroke-width="3" stroke-linecap="round">' +
+              '<line x1="23" y1="6" x2="23" y2="11"/><line x1="23" y1="37" x2="23" y2="42"/>' +
+              '<line x1="5" y1="24" x2="10" y2="24"/><line x1="36" y1="24" x2="41" y2="24"/>' +
+              '<line x1="10.3" y1="11.3" x2="14" y2="15"/><line x1="32" y1="33" x2="35.7" y2="36.7"/>' +
+              '<line x1="10.3" y1="36.7" x2="14" y2="33"/><line x1="32" y1="15" x2="35.7" y2="11.3"/></g>' +
+              cloud(0, 2, 1, "#F3F8FF");
+          } else {
+            body =
+              '<defs><mask id="wxMoonB"><rect width="64" height="64" fill="#fff"/><circle cx="40" cy="20" r="15" fill="#000"/></mask></defs>' +
+              '<circle cx="28" cy="28" r="18" fill="#FFE08A" mask="url(#wxMoonB)"/>' +
+              cloud(0, 2, 1, "#F3F8FF");
+          }
+        } else if (kind === "cloudy") {
+          body = cloud(-7, -3, 0.78, "#BFD3F0") + cloud(2, 5, 0.95, "#F3F8FF");
+        } else if (kind === "rain") {
+          body =
+            cloud(0, -7, 1, "#F3F8FF") +
+            '<g stroke="#7CC4FF" stroke-width="3.4" stroke-linecap="round">' +
+            '<line x1="24" y1="49" x2="21" y2="57"/><line x1="34" y1="49" x2="31" y2="57"/>' +
+            '<line x1="44" y1="49" x2="41" y2="57"/></g>';
+        } else if (kind === "snow") {
+          body =
+            cloud(0, -7, 1, "#F3F8FF") +
+            '<g fill="#FFFFFF"><circle cx="23" cy="53" r="2.6"/>' +
+            '<circle cx="34" cy="58" r="2.6"/><circle cx="45" cy="53" r="2.6"/></g>';
+        } else if (kind === "storm") {
+          body =
+            cloud(0, -9, 1, "#E9F0FB") +
+            '<path d="M35 43 L25 56 L32 56 L29 63 L41 50 L34 50 L38 43 Z" fill="#FFD23F"/>';
+        } else if (kind === "fog") {
+          body =
+            cloud(0, -6, 1, "#F3F8FF", 0.95) +
+            '<g stroke="#D7E4F7" stroke-width="3.2" stroke-linecap="round">' +
+            '<line x1="16" y1="52" x2="46" y2="52"/><line x1="22" y1="59" x2="52" y2="59"/></g>';
+        } else {
+          body = '<circle cx="32" cy="32" r="11.5" fill="#FFC83D"/>';
+        }
+        return (
+          '<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false">' +
+          body +
+          "</svg>"
+        );
+      }
+
+      function renderWeather(w) {
+        if (!w) return;
+        document.getElementById("wxLoc").textContent = w.city || "Weather";
+        document.getElementById("wxTemp").textContent = w.temp + "°";
+        var desc = WMO_CODES[w.code] || ["Clear", "clear"];
+        document.getElementById("wxCond").textContent = desc[0];
+        document.getElementById("wxHiLo").textContent =
+          w.hi + "° / " + w.lo + "°";
+        document.getElementById("wxIcon").innerHTML = weatherSvg(
+          desc[1],
+          w.isDay
+        );
+      }
+
+      function detectPlace() {
+        return fetch("https://get.geojs.io/v1/ip/geo.json")
+          .then(function (res) {
+            return res.json();
+          })
+          .then(function (geo) {
+            var lat = parseFloat(geo && geo.latitude);
+            var lon = parseFloat(geo && geo.longitude);
+            if (!isFinite(lat) || !isFinite(lon)) throw new Error("no geo");
+            return {
+              city: geo.city || geo.region || "Weather",
+              latitude: lat,
+              longitude: lon,
+            };
+          })
+          .catch(function () {
+            return fetch("https://ipwho.is/")
+              .then(function (res) {
+                return res.json();
+              })
+              .then(function (geo) {
+                if (
+                  !geo ||
+                  geo.success === false ||
+                  typeof geo.latitude !== "number"
+                ) {
+                  throw new Error("no geo");
+                }
+                return {
+                  city: geo.city || geo.region || "Weather",
+                  latitude: geo.latitude,
+                  longitude: geo.longitude,
+                };
+              });
+          })
+          .catch(function () {
+            return { city: "Chennai", latitude: 13.0827, longitude: 80.2707 };
+          });
+      }
+
+      function fetchWeather() {
+        detectPlace()
+          .then(function (place) {
+            var url =
+              "https://api.open-meteo.com/v1/forecast?latitude=" +
+              place.latitude +
+              "&longitude=" +
+              place.longitude +
+              "&current=temperature_2m,weather_code,is_day" +
+              "&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+            return fetch(url)
+              .then(function (res) {
+                return res.json();
+              })
+              .then(function (data) {
+                var payload = {
+                  city: place.city || "Weather",
+                  temp: Math.round(data.current.temperature_2m),
+                  code: data.current.weather_code,
+                  isDay: data.current.is_day !== 0,
+                  hi: Math.round(data.daily.temperature_2m_max[0]),
+                  lo: Math.round(data.daily.temperature_2m_min[0]),
+                };
+                saveWidgetCache("weather", payload);
+                renderWeather(payload);
+              });
+          })
+          .catch(function () {});
+      }
+
+      /* ---------- Markets (MSN Money via CNBC quotes) ---------- */
+      function renderMarkets(markets) {
+        if (!markets || !markets.length) return;
+        document.getElementById("mkRow").innerHTML = markets
+          .map(function (m) {
+            return (
+              '<div class="mk-col">' +
+              '<span class="mk-name">' +
+              escapeHtml(m.label) +
+              "</span>" +
+              '<span class="mk-chg ' +
+              escapeHtml(m.dir) +
+              '">' +
+              escapeHtml(m.pct) +
+              "</span>" +
+              '<span class="mk-val">' +
+              escapeHtml(m.last) +
+              "</span></div>"
+            );
+          })
+          .join("");
+      }
+
+      function fetchMarkets() {
+        var url =
+          "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?" +
+          "symbols=.SPX%7C.DJI%7C.IXIC&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json";
+        fetch(url)
+          .then(function (res) {
+            return res.json();
+          })
+          .then(function (json) {
+            var quotes =
+              (json &&
+                json.FormattedQuoteResult &&
+                json.FormattedQuoteResult.FormattedQuote) ||
+              [];
+            if (!Array.isArray(quotes)) quotes = quotes ? [quotes] : [];
+            var wanted = [
+              [".SPX", "S&P 500"],
+              [".DJI", "DOW"],
+              [".IXIC", "NASDAQ"],
+            ];
+            var markets = wanted
+              .map(function (pair) {
+                var q = quotes.filter(function (x) {
+                  return x.symbol === pair[0];
+                })[0];
+                if (!q) return null;
+                var pct = String(q.change_pct || "").trim();
+                var dir =
+                  pct.charAt(0) === "-"
+                    ? "down"
+                    : pct.charAt(0) === "+" || /^[0-9]/.test(pct)
+                    ? "up"
+                    : "flat";
+                if (/^[0-9]/.test(pct)) pct = "+" + pct;
+                return {
+                  label: pair[1],
+                  pct: pct || "--",
+                  last: q.last || "--",
+                  dir: dir,
+                };
+              })
+              .filter(Boolean);
+            if (!markets.length) return;
+            saveWidgetCache("markets", markets);
+            renderMarkets(markets);
+          })
+          .catch(function () {});
+      }
+
+      /* ---------- Sports (MSN Sports via ESPN NBA scoreboard) ---------- */
+      function renderSports(sports) {
+        var box = document.getElementById("spGames");
+        if (!sports || !sports.length) {
+          box.innerHTML =
+            '<div class="sp-empty">No games scheduled today</div>';
+          return;
+        }
+        box.innerHTML = sports
+          .map(function (g) {
+            return (
+              '<div class="sp-game"><div class="sp-time">' +
+              escapeHtml(g.when) +
+              "</div>" +
+              g.teams
+                .map(function (t) {
+                  var cls =
+                    "sp-team" +
+                    (g.state === "post" && !t.winner ? " loser" : "");
+                  return (
+                    '<div class="' +
+                    cls +
+                    '">' +
+                    (t.logo
+                      ? '<img class="sp-logo" src="' +
+                        escapeHtml(t.logo) +
+                        '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+                      : "") +
+                    '<span class="sp-name">' +
+                    escapeHtml(t.name) +
+                    "</span>" +
+                    '<span class="sp-score">' +
+                    escapeHtml(t.score) +
+                    "</span></div>"
+                  );
+                })
+                .join("") +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      function fetchSports() {
+        var url =
+          "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard";
+        fetch(url)
+          .then(function (res) {
+            return res.json();
+          })
+          .then(function (json) {
+            var events = (json && json.events ? json.events : [])
+              .slice(0, 2)
+              .map(function (ev) {
+                var comp = (ev.competitions && ev.competitions[0]) || {};
+                var st = (ev.status && ev.status.type) || {};
+                var when = "Final";
+                if (st.state === "in") {
+                  when = st.shortDetail || st.detail || "Live";
+                } else if (st.state !== "post") {
+                  var d = new Date(ev.date);
+                  when = isNaN(d.getTime())
+                    ? ""
+                    : d.toLocaleTimeString("en-US", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      });
+                }
+                var teams = (comp.competitors || [])
+                  .slice()
+                  .sort(function (a, b) {
+                    return (
+                      (a.homeAway === "away" ? 0 : 1) -
+                      (b.homeAway === "away" ? 0 : 1)
+                    );
+                  })
+                  .map(function (c) {
+                    return {
+                      name:
+                        (c.team &&
+                          (c.team.name ||
+                            c.team.shortDisplayName ||
+                            c.team.abbreviation)) ||
+                        "Team",
+                      logo: (c.team && c.team.logo) || "",
+                      score: c.score != null && c.score !== "" ? c.score : "0",
+                      winner: c.winner === true,
+                    };
+                  });
+                return { when: when, state: st.state || "pre", teams: teams };
+              });
+            saveWidgetCache("sports", events);
+            renderSports(events);
+          })
+          .catch(function () {});
+      }
+
+      /* ---------- Widget wiring ---------- */
+      var widgetRefresh = { weather: 0, markets: 0, sports: 0 };
+      var WIDGET_TTL = {
+        weather: 10 * 60 * 1000,
+        markets: 60 * 1000,
+        sports: 60 * 1000,
+      };
+
+      function refreshWidgets(force) {
+        var now = Date.now();
+        if (force || now - widgetRefresh.weather > WIDGET_TTL.weather) {
+          widgetRefresh.weather = now;
+          fetchWeather();
+        }
+        if (force || now - widgetRefresh.markets > WIDGET_TTL.markets) {
+          widgetRefresh.markets = now;
+          fetchMarkets();
+        }
+        if (force || now - widgetRefresh.sports > WIDGET_TTL.sports) {
+          widgetRefresh.sports = now;
+          fetchSports();
+        }
+      }
+
+      function initWidgets() {
+        var cache = loadWidgetCache();
+        if (cache.weather) renderWeather(cache.weather);
+        if (cache.markets) renderMarkets(cache.markets);
+        if (cache.sports) renderSports(cache.sports);
+
+        [
+          ["wxCard", WIDGET_LINKS.weather],
+          ["mkCard", WIDGET_LINKS.markets],
+          ["spCard", WIDGET_LINKS.sports],
+        ].forEach(function (pair) {
+          var card = document.getElementById(pair[0]);
+          card.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (e.target.closest && e.target.closest("a")) return;
+            window.open(pair[1], "_blank", "noopener");
+          });
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              window.open(pair[1], "_blank", "noopener");
+            }
+          });
+        });
+
+        document
+          .getElementById("lockStatus")
+          .addEventListener("click", function (e) {
+            e.stopPropagation();
+          });
+      }
+
+      initWidgets();
+      refreshWidgets(true);
+      setInterval(function () {
+        if (clockView.classList.contains("active")) refreshWidgets();
+      }, 30000);
 
       var slides = document.querySelectorAll(".slide");
       var dotWrap = document.getElementById("dots");
