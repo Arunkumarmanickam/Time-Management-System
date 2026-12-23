@@ -136,6 +136,7 @@
           Helvetica, Arial, sans-serif;
         color: #ffffff;
         white-space: nowrap;
+        user-select: none;
       }
 
       .msn-card {
@@ -161,16 +162,7 @@
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12),
           0 8px 26px rgba(4, 16, 58, 0.22);
         text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-        cursor: pointer;
         overflow: hidden;
-        transition: border-color 0.15s ease, background-color 0.15s ease;
-      }
-
-      .msn-card:hover,
-      .msn-card:focus-visible {
-        background-color: rgba(78, 108, 190, 0.4);
-        border-color: rgba(255, 255, 255, 0.25);
-        outline: none;
       }
 
       .msn-title {
@@ -188,11 +180,6 @@
         color: rgba(255, 255, 255, 0.84);
         text-decoration: none;
         letter-spacing: 0.01em;
-      }
-
-      .msn-more:hover {
-        color: #ffffff;
-        text-decoration: underline;
       }
 
       /* Weather card */
@@ -370,6 +357,7 @@
         z-index: 6;
         color: rgba(255, 255, 255, 0.92);
         text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        user-select: none;
       }
 
       .lock-icon {
@@ -388,6 +376,10 @@
         display: block;
         width: clamp(18px, 1.35vw, 24px);
         height: clamp(18px, 1.35vw, 24px);
+      }
+
+      #netIcon {
+        cursor: pointer;
       }
 
       @media (max-width: 700px) {
@@ -767,7 +759,12 @@
       <div class="topbar">
         <div class="inner">
           <span>Welcome to the Provider Portal</span>
-          <a href="#">Home</a>
+          <a
+            href="#"
+            id="homeLink"
+            title="Double-click to open the lock screen"
+            >Home</a
+          >
         </div>
       </div>
 
@@ -909,13 +906,7 @@
 
       <!-- MSN Weather, Money and Sports cards (like the Windows lock screen) -->
       <div class="msn-widgets" id="msnWidgets">
-        <div
-          class="msn-card wx-card"
-          id="wxCard"
-          role="link"
-          tabindex="0"
-          aria-label="Weather forecast on MSN"
-        >
+        <div class="msn-card wx-card" id="wxCard">
           <div class="wx-loc" id="wxLoc">Weather</div>
           <div class="wx-main">
             <div class="wx-icon" id="wxIcon"></div>
@@ -927,22 +918,10 @@
               <div id="wxHiLo"></div>
             </div>
           </div>
-          <a
-            class="msn-more"
-            href="https://www.msn.com/en-in/weather/"
-            target="_blank"
-            rel="noopener"
-            >See full forecast</a
-          >
+          <span class="msn-more">See full forecast</span>
         </div>
 
-        <div
-          class="msn-card mk-card"
-          id="mkCard"
-          role="link"
-          tabindex="0"
-          aria-label="Markets on MSN Money"
-        >
+        <div class="msn-card mk-card" id="mkCard">
           <div class="msn-title">Markets</div>
           <div class="mk-row" id="mkRow">
             <div class="mk-col">
@@ -961,39 +940,25 @@
               <span class="mk-val">–</span>
             </div>
           </div>
-          <a
-            class="msn-more"
-            href="https://www.msn.com/en-in/money/markets"
-            target="_blank"
-            rel="noopener"
-            >See more in markets</a
-          >
+          <span class="msn-more">See more in markets</span>
         </div>
 
-        <div
-          class="msn-card sp-card"
-          id="spCard"
-          role="link"
-          tabindex="0"
-          aria-label="NBA scores on MSN Sports"
-        >
+        <div class="msn-card sp-card" id="spCard">
           <div class="msn-title" id="spTitle">Trending in NBA</div>
           <div class="sp-games" id="spGames">
             <div class="sp-empty">Loading…</div>
           </div>
-          <a
-            class="msn-more"
-            href="https://www.msn.com/en-in/sports/nba"
-            target="_blank"
-            rel="noopener"
-            >See more in NBA</a
-          >
+          <span class="msn-more">See more in NBA</span>
         </div>
       </div>
 
       <!-- Network, accessibility and power icons like the Windows lock screen -->
       <div class="lock-status" id="lockStatus" aria-hidden="true">
-        <span class="lock-icon" title="Network">
+        <span
+          class="lock-icon"
+          id="netIcon"
+          title="Network (double-click to go back)"
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -1065,7 +1030,25 @@
         }
       });
 
-      clockView.addEventListener("click", showApp);
+      // Clicking anywhere on the lock screen does nothing.
+      // Double-click Home on the landing page to open the lock screen,
+      // and double-click the network icon on the lock screen to return.
+      var homeLink = document.getElementById("homeLink");
+      homeLink.addEventListener("click", function (e) {
+        e.preventDefault();
+      });
+      homeLink.addEventListener("dblclick", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        showClock();
+      });
+
+      var netIcon = document.getElementById("netIcon");
+      netIcon.addEventListener("dblclick", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        showApp();
+      });
 
       function updateClock() {
         var now = new Date();
@@ -1084,12 +1067,6 @@
       setInterval(updateClock, 1000);
 
       /* ---------------- MSN lock screen widgets ---------------- */
-      var WIDGET_LINKS = {
-        weather: "https://www.msn.com/en-in/weather/",
-        markets: "https://www.msn.com/en-in/money/markets",
-        sports: "https://www.msn.com/en-in/sports/nba",
-      };
-
       function escapeHtml(value) {
         return String(value == null ? "" : value).replace(
           /[&<>"']/g,
@@ -1522,32 +1499,6 @@
         if (cache.weather) renderWeather(cache.weather);
         if (cache.markets) renderMarkets(cache.markets);
         if (cache.sports) renderSports(cache.sports);
-
-        [
-          ["wxCard", WIDGET_LINKS.weather],
-          ["mkCard", WIDGET_LINKS.markets],
-          ["spCard", WIDGET_LINKS.sports],
-        ].forEach(function (pair) {
-          var card = document.getElementById(pair[0]);
-          card.addEventListener("click", function (e) {
-            e.stopPropagation();
-            if (e.target.closest && e.target.closest("a")) return;
-            window.open(pair[1], "_blank", "noopener");
-          });
-          card.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              e.stopPropagation();
-              window.open(pair[1], "_blank", "noopener");
-            }
-          });
-        });
-
-        document
-          .getElementById("lockStatus")
-          .addEventListener("click", function (e) {
-            e.stopPropagation();
-          });
       }
 
       initWidgets();
